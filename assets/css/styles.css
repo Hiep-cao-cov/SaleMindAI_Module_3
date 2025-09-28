@@ -1,0 +1,265 @@
+body {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background:#f5f7fa;
+}
+
+/* ===== Global Header ===== */
+.app-header {
+  background: linear-gradient(135deg,#36d1dc,#5b86e5);
+  color: #fff;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.app-header h2 { margin: 0; font-weight: 700; font-size: 1.6rem; }
+.header-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  display:flex; align-items:center; justify-content:center;
+  font-weight:600; color:#fff;
+  cursor:pointer;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+  height: calc(100vh - 60px);
+  background: linear-gradient(180deg,#667eea,#764ba2);
+  color: #fff; padding: 20px;
+}
+.sidebar h3 { font-weight:700; margin-bottom:24px; }
+.sidebar a {
+  display:flex; align-items:center;
+  padding:12px; margin-bottom:8px;
+  color:#fff; text-decoration:none;
+  border-radius:6px; cursor:pointer;
+  transition: all 0.2s ease;
+  font-size: 1.05rem; /* bigger text */
+}
+.sidebar h3 { font-size: 1.2rem; } /* section title */
+.sidebar a i { margin-right:8px; }
+.sidebar a:hover, .sidebar a.active {
+  background: rgba(255,255,255,0.25);
+  box-shadow: inset 3px 0 0 #fff;
+}
+.sidebar .submenu { margin-left:15px; font-size: 0.9em; }
+.sidebar .disabled { cursor: default; opacity: 0.6; }
+
+/* ===== Panels ===== */
+.main-panel {
+  background:#fff; padding:20px;
+  height: calc(100vh - 60px);
+  overflow-y:auto; box-shadow: inset 0 0 3px rgba(0,0,0,0.05);
+}
+.detail-panel {
+  background:#fdfdfd; padding:20px;
+  height: calc(100vh - 60px);
+  overflow-y:auto; border-left:1px solid #ddd;
+}
+
+/* ===== User Cards ===== */
+.user-card {
+  cursor:pointer; margin-bottom:10px;
+  border-radius:12px; overflow:hidden;
+  display:flex; align-items:center;
+  transition:transform .1s ease, box-shadow .2s ease;
+}
+.user-card:hover {
+  transform:scale(1.02);
+  box-shadow:0 8px 20px rgba(0,0,0,0.12);
+}
+.user-name {
+  flex:1; padding:12px 14px;
+  font-weight:700; color:#fff;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+}
+.user-role {
+  flex:1; padding:12px 14px;
+  font-weight:600; color:#fff;
+  background:linear-gradient(135deg,#43cea2,#185a9d);
+}
+
+/* ===== Competency Buttons ===== */
+.competency-btn {
+  margin-bottom:12px; border:none;
+  border-radius:12px; padding:14px;
+  font-weight:700; text-align:left; color:#fff;
+  transition:transform .1s ease, box-shadow .2s ease;
+}
+.competency-btn:hover {
+  transform:scale(1.02);
+  box-shadow:0 6px 18px rgba(0,0,0,0.18);
+}
+
+/* ===== Level Buttons (Fancy) ===== */
+.level-btn {
+  border: none;
+  border-radius: 20px !important;
+  font-weight: 600;
+  font-size: 0.85rem;   /* smaller text */
+  color: #fff;
+  padding: 6px 12px;
+  transition: all 0.25s ease;
+}
+.level-btn i {
+  font-size:0.8rem;
+  opacity: 0.9; 
+}
+
+.level-developing {
+  background: linear-gradient(135deg, #f7971e, #ffd200);
+  color: #000;
+}
+.level-capability {
+  background: linear-gradient(135deg, #36d1dc, #5b86e5);
+}
+.level-strong {
+  background: linear-gradient(135deg, #28a745, #85dcb0);
+}
+
+.level-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+}
+
+.level-btn.active {
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.6), 0 4px 12px rgba(0,0,0,0.25);
+}
+
+/* ===== Badges ===== */
+.badge-strong { background:#28a745; }
+.badge-capability { background:#0d6efd; }
+.badge-developing { background:#ffc107; color:#000; }
+.badge-none { background:#6c757d; }
+
+/* ===== Fancy Tables ===== */
+.table-wrap {
+  border-radius:12px; overflow:hidden;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+}
+.table thead th {
+  background:linear-gradient(135deg,#36d1dc,#5b86e5);
+  color:#fff; border:none; position:sticky; top:0; z-index:1;
+}
+.table tbody tr:hover { background: #f7fbff; }
+.table td, .table th { vertical-align: middle; }
+
+/* ===== Welcome Message ===== */
+.welcome-box {
+  padding:40px 20px; text-align:center;
+  color:#555; border:2px dashed #ccc;
+  border-radius:12px; background:#fafafa;
+}
+.welcome-box h4 { font-weight:700; color:#333; }
+
+/* ===== Role Buttons ===== */
+#roleButtons .competency-btn {
+  font-size: 1rem;
+  letter-spacing: 0.3px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+#roleButtons .competency-btn i {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* ===== Smooth fade utility ===== */
+.fade { transition: opacity .25s linear; opacity: 0; }
+.fade.show { opacity: 1; }
+
+.muted { color:#6c757d; }
+
+/* ===== Detail Panel Headings ===== */
+#profileName {
+  font-size: 1.5rem;         /* bigger text */
+  font-weight: 700;          /* bold */
+  color: #09325a;            /* dark gray for readability */
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+
+#profileRole {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1c169b;            /* accent purple-blue */
+  margin-bottom: 12px;
+  font-style: italic;
+}
+
+/* ===== Fancy Ratings Table ===== */
+#ratingsTable .table {
+  border-collapse: separate;
+  border-spacing: 0 8px; /* space between rows */
+}
+
+#ratingsTable .table thead th {
+  background: linear-gradient(135deg,#6a11cb,#2575fc); /* nicer gradient */
+  color: #fff;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  border: none;
+  letter-spacing: 0.5px;
+}
+
+#ratingsTable .table tbody tr {
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+#ratingsTable .table tbody tr:hover {
+  transform: scale(1.01);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+  background: #f9faff;
+}
+
+#ratingsTable .table td {
+  border: none !important;
+  padding: 12px 16px;
+  vertical-align: middle;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* ===== Competency Detail Table ===== */
+.competency-detail-table {
+  border-collapse: separate;
+  border-spacing: 0 6px;
+}
+
+.competency-detail-table thead th {
+  background: linear-gradient(135deg,#11998e,#38ef7d); /* green gradient */
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border: none;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.competency-detail-table tbody tr {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.competency-detail-table tbody tr:hover {
+  transform: scale(1.01);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+  background: #f6fff9;
+}
+
+.competency-detail-table td {
+  border: none !important;
+  padding: 10px 14px;
+  font-size: 0.92rem;
+}
