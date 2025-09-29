@@ -98,6 +98,72 @@ document.getElementById("navCompetencies").onclick=()=>{ setActive("navCompetenc
 document.getElementById("navRole").onclick=()=>{ setActive("navRole"); renderRole(); };
 document.getElementById("navReports").onclick=()=>{ setActive("navReports"); renderReports(); };
 
+/* ======= Upload Handlers (add here) ======= */
+function handleCSVUpload(inputId, targetArray, mapper, postAction){
+  document.getElementById(inputId).addEventListener("change", function(evt){
+    const file = evt.target.files[0];
+    if(file){
+      Papa.parse(file, {
+        header:true,
+        skipEmptyLines:true,
+        complete: function(res){
+          window[targetArray] = res.data.map(mapper);
+          if(postAction) postAction();
+          alert("✅ " + inputId.replace("upload","") + " data updated from uploaded file.");
+        }
+      });
+    }
+  });
+}
+// ===== Toggle Upload Visibility =====
+document.getElementById("toggleUpload").addEventListener("change", function(){
+  const box = document.getElementById("uploadBox");
+  if(this.checked){
+    box.style.display = "block";
+  } else {
+    box.style.display = "none";
+  }
+});
+
+// People
+handleCSVUpload("uploadPeople","people", r=>({
+  person_id:(r["person_id"]||"").trim(),
+  name:(r["name"]||"").trim(),
+  role:(r["role/job"]||"").trim(),
+  score:parseInt(r["overall_score"]||"0",10)
+}), populateUserSelect);
+
+// Ratings
+handleCSVUpload("uploadRatings","ratings", r=>({
+  person_id:(r["person_id"]||"").trim(),
+  competency:(r["competency"]||"").trim().toLowerCase(),
+  rating:(r["rating"]||"").trim()
+}));
+
+// Competencies
+handleCSVUpload("uploadCompetencies","competencies", r=>({
+  competencyKey:(r["competency"]||"").trim().toLowerCase(),
+  competency:(r["competency"]||"").trim(),
+  level:(r["level"]||"").trim(),
+  item_id:(r["item_id"]||"").trim(),
+  item_text:(r["item_text"]||"").trim()
+}));
+
+// Roles
+handleCSVUpload("uploadRoles","roles", r=>({
+  role:(r["role"]||"").trim(),
+  competency:(r["competency"]||"").trim().toLowerCase(),
+  expected:(r["expected"]||"").trim()
+}));
+
+// Rating Details
+handleCSVUpload("uploadDetails","details", r=>({
+  person_id:(r["person_id"]||"").trim(),
+  competency:(r["competency"]||"").trim(),
+  rating:(r["rating"]||"").trim(),
+  detail:r["detail"] ? r["detail"].trim() : ""
+}));
+
 /* ======= Views ======= */
 function renderAllUsers(){
   currentMode="all";

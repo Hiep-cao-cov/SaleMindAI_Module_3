@@ -11,68 +11,92 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 
-  <!-- Custom CSS -->
+  <!-- Custom Styles -->
   <link href="assets/css/styles.css" rel="stylesheet"/>
 </head>
 <body onload="loadAllData()">
 
-  <!-- Global Header -->
-  <div class="app-header">
-    <h2><i class="fas fa-brain"></i> SalesMind AI – Module 3</h2>
-    <div class="header-avatar" title="Profile / Settings">SM</div>
-  </div>
+<!-- Global Header -->
+<div class="app-header">
+  <h2><i class="fas fa-brain"></i> SalesMind AI – Competency Dashboard</h2>
+  <div class="header-avatar" title="Profile / Settings">SM</div>
+</div>
 
-  <div class="container-fluid">
-    <div class="row">
-      <!-- Sidebar -->
-      <div class="col-12 col-md-2 sidebar">
-        <h3><i class="fas fa-user-graduate"></i> SalesMind</h3>
-        <a id="navDashboard" class="disabled active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
-        <div class="submenu">
-          <a id="navAll"><i class="fas fa-users"></i> Show All Users</a>
-          <a id="navSingle"><i class="fas fa-user"></i> Select User</a>
-        </div>
-        <a id="navCompetencies"><i class="fas fa-brain"></i> Competencies</a>
-        <a id="navRole"><i class="fas fa-user-tie"></i> Role</a> <!-- NEW -->
-        <a id="navReports"><i class="fas fa-chart-line"></i> Reports</a>
+<div class="container-fluid">
+  <div class="row">
+    <!-- Sidebar -->
+    <div class="col-12 col-md-2 sidebar">
+      <h3><i class="fas fa-user-graduate"></i> SalesMind</h3>
+      <a id="navDashboard" class="disabled active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+      <div class="submenu">
+        <a id="navAll"><i class="fas fa-users"></i> Show All Users</a>
+        <a id="navSingle"><i class="fas fa-user"></i> Select User</a>
+      </div>
+      <a id="navCompetencies"><i class="fas fa-bolt"></i> Competencies</a>
+      <a id="navRole"><i class="fas fa-user-tie"></i> Role</a>
+      <a id="navReports"><i class="fas fa-chart-line"></i> Reports</a>
+
+      <hr class="text-white opacity-50">
+      <div class="form-check mt-2">
+        <input class="form-check-input" type="checkbox" id="toggleUpload">
+        <label class="form-check-label text-white" for="toggleUpload">
+          Enable Custom Uploads
+        </label>
       </div>
 
-      <!-- Main Panel -->
-      <div class="col-12 col-md-4 main-panel" id="mainPanel">
-        <h4 id="mainTitle">Dashboard</h4>
+      <div id="uploadBox" class="upload-box mt-3" style="display:none;">
+        <label class="form-label text-white-50 small">Upload People CSV</label>
+        <input type="file" id="uploadPeople" accept=".csv" class="form-control form-control-sm mb-2" />
 
-        <!-- Select User dropdown -->
-        <div id="userSelectBox" class="mb-3" style="display:none;">
-          <label class="form-label">Select User</label>
-          <select id="userSelect" class="form-select form-select-sm" onchange="renderSingleCard()"></select>
-        </div>
+        <label class="form-label text-white-50 small">Upload Ratings CSV</label>
+        <input type="file" id="uploadRatings" accept=".csv" class="form-control form-control-sm mb-2" />
 
-        <!-- Dynamic content -->
-        <div id="cardsContainer">
-          <div class="welcome-box">
-            <h4>👋 Welcome to SalesMind AI</h4>
-            <p>Select <strong>Show All Users</strong>, <strong>Select User</strong>, or <strong>Competencies</strong> to begin.</p>
-          </div>
-        </div>
+        <label class="form-label text-white-50 small">Upload Competencies CSV</label>
+        <input type="file" id="uploadCompetencies" accept=".csv" class="form-control form-control-sm mb-2" />
+
+        <label class="form-label text-white-50 small">Upload Role Profiles CSV</label>
+        <input type="file" id="uploadRoles" accept=".csv" class="form-control form-control-sm mb-2" />
+
+        <label class="form-label text-white-50 small">Upload Rating Details CSV</label>
+        <input type="file" id="uploadDetails" accept=".csv" class="form-control form-control-sm" />
+      </div>
+    </div>
+
+    <!-- Main Panel -->
+    <div class="col-12 col-md-4 main-panel" id="mainPanel">
+      <h4 id="mainTitle">Dashboard</h4>
+
+      <!-- Select User dropdown -->
+      <div id="userSelectBox" class="mb-3" style="display:none;">
+        <label class="form-label">Select User</label>
+        <select id="userSelect" class="form-select form-select-sm" onchange="renderSingleCard()"></select>
       </div>
 
-      <!-- Detail Panel -->
-      <div class="col-12 col-md-6 detail-panel">
-        <div id="detailContent" class="fade show">
-          <div class="mb-2">
-            <h5 id="profileName" class="muted">Welcome</h5>
-            <p id="profileRole" class="text-muted mb-0"></p>
-          </div>
-          <div id="ratingsTable" class="mt-3"></div>
-          <h6 id="radarLabel" class="mt-4">Competency Radar</h6>
-          <canvas id="radarChart" height="200"></canvas>
+      <!-- Dynamic content -->
+      <div id="cardsContainer">
+        <div class="welcome-box">
+          <h4>👋 Welcome to SalesMind AI</h4>
+          <p>Select <strong>Show All Users</strong>, <strong>Select User</strong>, or <strong>Competencies</strong> to begin.</p>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- Custom JS -->
-  <script src="assets/js/app.js"></script>
+    <!-- Detail Panel -->
+    <div class="col-12 col-md-6 detail-panel">
+      <div id="detailContent" class="fade show">
+        <div class="mb-2">
+          <h5 id="profileName" class="muted">Welcome</h5>
+          <p id="profileRole" class="text-muted mb-0"></p>
+        </div>
+        <div id="ratingsTable" class="mt-3"></div>
+        <h6 id="radarLabel" class="mt-4">Competency Radar</h6>
+        <canvas id="radarChart" height="200"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Custom JS -->
+<script src="assets/js/app.js"></script>
 </body>
 </html>
-
