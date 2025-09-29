@@ -301,10 +301,61 @@ function showUserSummary(pid){
           {label:"Expected",data:expectedVals,fill:true,backgroundColor:"rgba(244,67,54,0.2)",borderColor:"#f44336"}
         ]
       },
-      options:{
-        plugins:{legend:{display:true}},
-        scales:{r:{suggestedMin:0,suggestedMax:3,ticks:{stepSize:1,callback:(v)=>['','Dev','Cap','Strong'][v]}}}
+      options: {
+  plugins: {
+    legend: {
+      display: true,
+      labels: {
+        font: {
+          size: 14,
+          weight: "bold"
+        },
+        color: "#333"
       }
+    }
+  },
+  scales: {
+    r: {
+      suggestedMin: 0,
+      suggestedMax: 3,
+      ticks: {
+        stepSize: 1,
+        callback: (v) => ["","Dev","Cap","Strong"][v],
+        font: {
+          size: 16,
+          weight: "bold"
+        },
+        color: (ctx) => {
+          // 🔹 rotating colors for "Dev", "Cap", "Strong"
+          const colors = {
+            1: "#ff9800", // orange for Dev
+            2: "#2196f3", // blue for Cap
+            3: "#4caf50"  // green for Strong
+          };
+          return colors[ctx.tick.value] || "#555";
+      }
+      },
+      pointLabels: {
+        font: {
+          size: 15,        /* bigger labels */
+          weight: "bold"
+        },
+        color: (context) => {
+          // Assign colors in rotation
+          const colors = ["#e91e63","#3f51b5","#009688","#ff9800","#9c27b0","#4caf50","#2196f3"];
+          return colors[context.index % colors.length];
+        }
+      },
+      grid: {
+        color: "rgba(0,0,0,0.1)"
+      },
+      angleLines: {
+        color: "rgba(0,0,0,0.2)"
+      }
+    }
+  }
+}
+
     });
   });
 }
